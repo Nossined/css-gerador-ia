@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- ====================================================================
+     A VERSÃO DO HTML QUE ESTAMOS USANDO: VERSÃO 5 (MAIS MODERNA E ROBUSTA)
+     ==================================================================== -->
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8"> <!-- Padrão de codificação de caracteres (suporta acentos e emojis) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade para celular/tablet -->
+    <title>CSS Gerador com IA ⚡️</title>
+    
+    <!-- Link para a folha de estilos do projeto -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Pré-conexão com o Google Fonts para carregar a fonte 'Inter' mais rápido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         BARRA SUPERIOR: STATUS E CONFIGURAÇÃO DA CHAVE
+         ========================================== -->
+    <div class="barra-top">
+        <!-- Indicador se a chave de API está ativa/configurada no navegador -->
+        <div class="status-chave-container">
+            <span class="dot-status" id="status-chave-dot"></span>
+            <span id="status-chave-texto">Verificando chave...</span>
+        </div>
+        <!-- Botão para abrir as configurações (Modal) -->
+        <button class="btn-config" id="btn-configurar-chave">
+            ⚙️ Configurar Chave
+        </button>
+    </div>
+
+    <!-- ==========================================
+         CABEÇALHO DO SITE
+         ========================================== -->
+    <header>
+        <h1>
+            CSS Gerador <span>com IA ⚡️</span>
+        </h1>
+        <p>
+            Descreva o que você imagina (formas, animações, botões) e veja a mágica acontecer!
+        </p>
+    </header>
+
+    <!-- ==========================================
+         PAINEL DE ENTRADA: TEXTAREA E SUGESTÕES
+         ========================================== -->
+    <main class="painel-input">
+        
+        <!-- Área de texto onde o usuário descreve o que quer -->
+        <textarea rows="3" class="caixatexto" placeholder="Ex: botão roxo futurista piscando ou triângulo amarelo girando"></textarea>
+
+        <!-- Seção de sugestões rápidas (chips) para guiar o usuário -->
+        <div>
+            <p class="sugestoes-titulo">💡 Sugestões Rápidas (Clique para testar):</p>
+            <div class="sugestoes-container">
+                <button class="chip-sugestao" data-prompt="Botão de neon 3D roxo que brilha e pulsa levemente ao passar o mouse">✨ Botão Neon 3D</button>
+                <button class="chip-sugestao" data-prompt="Card futurista com efeito hover brilhante e borda gradiente">🔮 Card Futurista</button>
+                <button class="chip-sugestao" data-prompt="Loader circular moderno amarelo que gira com efeito de brilho glow">🔄 Loader Circular</button>
+                <button class="chip-sugestao" data-prompt="Menu de navegação elegante e flutuante com efeitos de transição suaves">📱 Menu Flutuante</button>
+            </div>
+        </div>
+
+        <!-- Botão de gerar código (com ripple effect inserido dinamicamente no clique) -->
+        <button class="bot" id="btn-gerar">
+            Gerar Código com IA ⚡️
+        </button>
+    </main>
+
+    <!-- Container de Alertas/Erros (será preenchido pelo JS caso necessário) -->
+    <div id="container-alerta" style="width: 100%; max-width: 600px; margin-bottom: 20px;"></div>
+
+    <!-- ==========================================
+         PAINEL DE RESULTADOS: CÓDIGO E PREVIEW
+         ========================================== -->
+    <section class="container-resultado">
+        
+        <!-- Coluna Esquerda: Código HTML/CSS Gerado -->
+        <div class="coluna">
+            <div class="titulo-coluna">💻 Código HTML e CSS</div>
+            <div class="wrapper-codigo">
+                <!-- Botão dinâmico para copiar o código gerado -->
+                <button class="btn-copiar" id="btn-copiar-codigo">
+                    📋 Copiar Código
+                </button>
+                <!-- Bloco de código com tag pre para manter a formatação do texto -->
+                <pre class="bloco-codigo" id="bloco-codigo">O código gerado pela IA aparecerá aqui...</pre>
+                
+                <!-- Carregador overlay que cobre o código durante a requisição -->
+                <div class="carregador-container" id="carregador-bloco">
+                    <div class="spinner"></div>
+                    <div class="texto-carregando">Gerando código com IA...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna Direita: Visualização em tempo real -->
+        <div class="coluna">
+            <div class="titulo-coluna">👁️ Visualização em Tempo Real</div>
+            
+            <!-- iframe onde injetamos o código dinamicamente para renderizar -->
+            <iframe class="resultado-codigo" id="resultado-iframe" sandbox="allow-scripts"></iframe>
+            
+            <!-- Esqueleto de carregamento animado (substitui o iframe durante a geração) -->
+            <div class="skeleton-preview" id="skeleton-preview" style="display: none;"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MODAL DE CONFIGURAÇÕES (API KEY DA GROQ)
+         ========================================== -->
+    <div class="modal-overlay" id="modal-config">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>🔑 Configurações de API</h2>
+                <button class="btn-fechar-modal" id="btn-fechar-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-dica">
+                    Para usar o gerador, insira abaixo sua chave de API pessoal da <strong>Groq</strong>.
+                </p>
+                <!-- Input de senha para ocultar os caracteres da chave -->
+                <input type="password" class="input-chave" id="input-api-key" placeholder="Cole sua chave da Groq (gsk_...) aqui">
+                
+                <p class="modal-dica">
+                    ⚠️ <strong>Segurança:</strong> Sua chave fica armazenada de forma segura <em>apenas no seu navegador</em> (localStorage) e nunca é enviada para servidores externos, exceto diretamente para a API oficial da Groq.
+                </p>
+                <p class="modal-dica">
+                    💡 Não tem uma chave? Crie uma <strong>totalmente grátis</strong> em menos de 1 minuto acessando: <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>
+                </p>
+                <div class="modal-actions">
+                    <button class="btn-secundario" id="btn-limpar-chave">Excluir Chave</button>
+                    <button class="btn-salvar-chave" id="btn-salvar-chave">Salvar e Conectar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SEÇÃO CURIOSIDADE / ILUSÃO DE ÓTICA (EASTER EGG)
+         ========================================== -->
+    <footer class="curiosidade-card">
+        <h3>👀 Curiosidade Visual: Ilusão de Ótica</h3>
+        <p>Todas as bolinhas dessa imagem são brancas. Mas não importa o que você faça, você sempre verá algumas em preto!</p>
+        <img src="https://images.virgula.me/2015/12/Todas-as-bolinhas-dessa-imagem-s%C3%A3o-brancas.-Mas-n%C3%A3o-importa-o-que-voc%C3%AA-fa%C3%A7a-voc%C3%AA-sempre-ver%C3%A1-algumas-em-preto.jpg"
+            alt="ilusao" class="jpg">
+    </footer>
+
+    <!-- Script JS carregado no final para garantir que o DOM já esteja desenhado -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,697 @@
+/* ==========================================
+   SISTEMA DE DESIGN E VARIÁVEIS DE ESTILO
+   ========================================== */
+:root {
+    --bg-primary: #080c14;       /* Fundo principal escuro e moderno */
+    --bg-secondary: #0f172a;     /* Fundo secundário para cards (Slate 900) */
+    --bg-tertiary: #1e293b;      /* Fundo terciário para inputs e botões (Slate 800) */
+    --border-color: #334155;     /* Cor de borda discreta (Slate 700) */
+    --border-glow: #f59e0b40;    /* Brilho âmbar para foco e efeitos */
+    --text-main: #f8fafc;        /* Texto principal brilhante (Slate 50) */
+    --text-muted: #94a3b8;       /* Texto secundário/suave (Slate 400) */
+    --accent: #f59e0b;           /* Laranja/Âmbar principal */
+    --accent-hover: #fbbf24;     /* Laranja ativo para hover */
+    --accent-gradient: linear-gradient(135deg, #f59e0b, #f97316); /* Gradiente pôr-do-sol */
+    --accent-gradient-glow: linear-gradient(135deg, rgba(245, 158, 11, 0.4), rgba(249, 115, 22, 0.4));
+    --success: #10b981;          /* Verde para sucesso */
+    --error: #ef4444;            /* Vermelho para erros */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   RESETS E CONFIGURAÇÕES GERAIS
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizada premium */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ==========================================
+   BARRA DE STATUS E CONFIGURAÇÃO (API KEY)
+   ========================================== */
+.barra-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.status-chave-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    background: var(--bg-secondary);
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.dot-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--error);
+    box-shadow: 0 0 8px var(--error);
+    transition: all var(--transition-fast);
+}
+
+.dot-status.ativo {
+    background-color: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+.btn-config {
+    background: var(--bg-tertiary);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+}
+
+.btn-config:hover {
+    border-color: var(--accent);
+    background: var(--bg-secondary);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 42px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+span {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   ÁREA DE ENTRADA (TEXTAREA E GERADOR)
+   ========================================== */
+.painel-input {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--bg-secondary);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+textarea {
+    resize: none;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    color: var(--text-main);
+    outline: none;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: all var(--transition-fast);
+}
+
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--border-glow);
+}
+
+/* Chips de Sugestões de Prompt */
+.sugestoes-titulo {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.sugestoes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-sugestao {
+    background: var(--bg-tertiary);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.chip-sugestao:hover {
+    border-color: var(--accent);
+    background: rgba(245, 158, 11, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Botão principal */
+.bot {
+    position: relative;
+    overflow: hidden; /* Importante para o ripple effect */
+    color: var(--bg-primary);
+    background: var(--accent-gradient);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    padding: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bot:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 20px 0 rgba(245, 158, 11, 0.4);
+}
+
+.bot:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.bot:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--text-muted);
+    box-shadow: none;
+}
+
+/* ==========================================
+   CONTAINER DE RESULTADO (CÓDIGO E PREVIEW)
+   ========================================== */
+.container-resultado {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 10px;
+}
+
+.coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0; /* Evita estouro de layout flex */
+}
+
+.titulo-coluna {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Caixa com o Bloco de Código */
+.wrapper-codigo {
+    position: relative; /* Necessário para posicionar o botão de copiar */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+}
+
+.bloco-codigo {
+    width: 100%;
+    height: 100%;
+    background: #090d16;
+    color: #38bdf8; /* Azul claro estilo IDE para código */
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 13px;
+    text-align: left;
+    white-space: pre-wrap;
+    border: 1px solid var(--border-color);
+    overflow-y: auto;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Botão de copiar */
+.btn-copiar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.btn-copiar:hover {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+.btn-copiar.sucesso {
+    background: var(--success);
+    color: var(--bg-primary);
+    border-color: var(--success);
+}
+
+/* Preview IFrame */
+.resultado-codigo {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: white; /* Fundo branco padrão para simular o site */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ==========================================
+   ESTADOS DE CARREGAMENTO (LOADING / SKELETON)
+   ========================================== */
+.carregador-container {
+    display: none; /* Ativado via JS */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.carregador-container.ativo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: girar 1s linear infinite;
+}
+
+.texto-carregando {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* Esqueleto Shimmer para preview */
+.skeleton-preview {
+    display: none; /* Exibido durante o loading */
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: linear-gradient(
+        90deg,
+        var(--bg-secondary) 25%,
+        var(--bg-tertiary) 37%,
+        var(--bg-secondary) 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==========================================
+   MODAL DE CONFIGURAÇÕES (API KEY)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 7, 18, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.modal-overlay.ativo {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    transform: scale(0.95) translateY(20px);
+    transition: transform var(--transition-normal);
+}
+
+.modal-overlay.ativo .modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-fechar-modal {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.btn-fechar-modal:hover {
+    color: var(--error);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-chave {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-main);
+    font-family: monospace;
+    font-size: 14px;
+    outline: none;
+    transition: border var(--transition-fast);
+}
+
+.input-chave:focus {
+    border-color: var(--accent);
+}
+
+.modal-dica {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.modal-dica a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.modal-dica a:hover {
+    text-decoration: underline;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background var(--transition-fast);
+}
+
+.btn-secundario:hover {
+    background: var(--bg-tertiary);
+}
+
+.btn-salvar-chave {
+    background: var(--accent-gradient);
+    color: var(--bg-primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: filter var(--transition-fast);
+}
+
+.btn-salvar-chave:hover {
+    filter: brightness(1.1);
+}
+
+/* Alertas na tela */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: entrar-topo var(--transition-normal);
+}
+
+.alerta-erro {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--error);
+    color: #fca5a5;
+}
+
+/* ==========================================
+   CURIOSIDADE / ILUSÃO DE ÓTICA (EASTER EGG)
+   ========================================== */
+.curiosidade-card {
+    margin-top: 50px;
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.curiosidade-card h3 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.curiosidade-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.curiosidade-card img {
+    margin-top: 0;
+    max-width: 100%;
+    width: 320px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    transition: transform var(--transition-normal);
+}
+
+.curiosidade-card img:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   RESPONSIVIDADE E ADAPTAÇÕES DE DISPOSITIVO
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+
+    .container-resultado {
+        flex-direction: column;
+    }
+
+    .wrapper-codigo, .resultado-codigo, .skeleton-preview {
+        height: 320px;
+    }
+    
+    .btn-copiar {
+        top: 8px;
+        right: 8px;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   EFEITOS ESPECIAIS E ANIMAÇÕES
+   ========================================== */
+/* Comentário mantido do arquivo original do usuário:
+   /*quase fritei meu cerebro fazendo isso, prefiro js */
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes entrar-topo {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
